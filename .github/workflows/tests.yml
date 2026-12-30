@@ -1,5 +1,5 @@
 
-name: Tests
+name: Tests and Build
 
 on:
   push:
@@ -20,5 +20,8 @@ jobs:
       - name: Installer les dépendances
         run: npm install
 
-      - name: Lancer les tests
+      - name: Exécuter les tests
         run: npm test
+
+      - name: Construire l'application
+        run: npm run build
