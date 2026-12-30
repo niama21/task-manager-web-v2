@@ -1,16 +1,14 @@
 
-// Tâches affichées au démarrage de l'application
-const tasks = [
-  { title: "Préparer le cours DevOps", done: true },
-  { title: "Corriger les TP", done: false },
-  { title: "Préparer la séance 2", done: false }
-];
+// Affichage de Task Manager
+// Ce fichier relie la page web aux fonctions de tasks.js.
+
+const tasks = defaultTasks();
 
 const list = document.getElementById("task-list");
 const form = document.getElementById("task-form");
 const input = document.getElementById("task-input");
 
-// Affiche toutes les tâches dans la page
+// Afficher toutes les tâches
 function render() {
   list.innerHTML = "";
 
@@ -22,7 +20,7 @@ function render() {
     box.checked = task.done;
 
     box.addEventListener("change", function () {
-      tasks[index].done = box.checked;
+      toggleTask(tasks, index);
       render();
     });
 
@@ -33,23 +31,28 @@ function render() {
       label.className = "done";
     }
 
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove";
+    remove.textContent = "Supprimer";
+
+    remove.addEventListener("click", function () {
+      removeTask(tasks, index);
+      render();
+    });
+
     item.appendChild(box);
     item.appendChild(label);
+    item.appendChild(remove);
     list.appendChild(item);
   });
 }
 
-// Ajoute une tâche lorsque le formulaire est envoyé
+// Ajouter une tâche
 form.addEventListener("submit", function (event) {
   event.preventDefault();
 
-  const title = input.value.trim();
-
-  if (title === "") {
-    return;
-  }
-
-  tasks.push({ title: title, done: false });
+  addTask(tasks, input.value);
   input.value = "";
   render();
 });
